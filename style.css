@@ -17,9 +17,9 @@ button:hover,.btn:hover,.shelf:hover,:focus-visible{color:var(--orange);outline:
 button:active,.btn:active{transform:translateY(2px)}
 h1{font-size:28px;margin:28px 0 4px}
 .lead{color:var(--sub)}
-.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;margin-top:26px}
-.shelf{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;gap:10px;padding:18px 12px 16px;text-decoration:none;box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
-.shelf canvas{width:80px;height:80px}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-top:26px}
+.shelf{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;gap:12px;padding:26px 14px 20px;text-decoration:none;box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
+.shelf canvas{width:112px;height:112px}
 .shelf:hover canvas{animation:hop .4s steps(2) infinite}
 @keyframes hop{50%{transform:translateY(-6px)}}
 .shelf b{font-size:20px;line-height:1.4;text-align:center;flex:1;display:flex;align-items:center;justify-content:center}
