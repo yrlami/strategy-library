@@ -5,11 +5,7 @@ const ART = {
   logo: ['.....wwwwww.....', '...wwkkkkkkww...', '..wkkkkwwkkkkw..', '.wkkkkkkkkkkokw.', '.wkkkkkkkkoookw.', 'wkkkkkkkoooookkw', 'wkkkkkkoooookkkw', 'wkwkkkowwookkwkw', 'wkwkkbbwwokkkwkw', 'wkkkbbbbbkkkkkkw', 'wkkbbbbbkkkkkkkw', '.wkbbbkkkkkkkkw.', '.wkbkkkkkkkkkkw.', '..wkkkkwwkkkkw..', '...wwkkkkkkww...', '.....wwwwww.....'],
   military: ['.....bbbbbb.....', '...bbbbbbbbbb...', '..bbwbbbbbbbbb..', '..bwbbboobbbbb..', '.bbbbboooobbbbb.', '.bbbbbboobbbbbb.', '.bbbbbbbbbbbbbb.', 'wwwwwwwwwwwwwwww', '..oyyyyyyyyyyo..', '..oyykkyykkyyo..', '..oyykkyykkyyo..', '..oyyyyyyyyyyo..', '...oyykkkkyyo...', '....oyyyyyyo....', '..bbbboyyobbbb..', '.bbbbbboobbbbbb.'],
   leave: ['...w........w...', '...w........w...', '.ppwppppppppwpp.', '.ppwppppppppwpp.', '.pppppppppppppp.', '.wwwwwwwwwwwwww.', '.wkkkkkkkkkkkkw.', '.wkkkookkookkkw.', '.wkkkookkookkkw.', '.wkkkookkookkkw.', '.wkkkookkookkkw.', '.wkkkookkookkkw.', '.wkkkkkkkkkkkkw.', '.wwwwwwwwwwwwww.', '..bbbbbbbbbbbb..', '................'],
-  campus: ['.......ww.......', '.......ww.......', '.oooooooooooo...', '.oowwwwwwwoooo..', '.oooooooooooooo.', '.oowwwwwoooooo..', '.oooooooooooo...', '.......ww.......', '...bbbbbbbbbbbb.', '..bbbbwwwwwwwbb.', '.bbbbbbbbbbbbbb.', '..bbbbbbwwwwwbb.', '...bbbbbbbbbbbb.', '.......ww.......', '.......ww.......', '....pppppppp....'],
-  grad: ['................', '.......ww.......', '.....wwbbww.....', '...wwbbbbbbww...', '.wwbbbbbbbbbbww.', 'wbbbbbbooobbbbbw', '.wwbbbbbbbooboww', '...wwbbbbbbwwo..', '..bbwwbbbbwwbo..', '..bbbbwwwwbbbo..', '..bbbbbbbbbbbo..', '..bbbbbbbbbbbo..', '...bbbbbbbbb.ooo', '.....bbbbb...oyo', '.............ooo', '.............o.o'],
-  career: ['.....wwwwww.....', '....ww....ww....', '....w......w....', '.bbbbbbbbbbbbbb.', 'bbwbbbbbbbbbbbbb', 'bwbbbbbbbbbbbbbb', 'bbbbbbbwwbbbbbbb', 'kkkkkkkwwkkkkkkk', 'bbbbbbbwwbboooob', 'bbbbbbbbbboyyyyo', 'bbbbbbbbboyyooyy', 'bbbbbbbbboyoyyyy', 'bbbbbbbbboyyooyy', '.bbbbbbbboyyyyoy', '..........oyyyyo', '...........oooo.'],
   series: ['................', '....bbbbbbbbb...', '...bbbbbbbbbbb..', '...bwwwwwwwwbb..', '...bbbbbbbbbbb..', '..oooooooooo....', '.oooooooooooo...', '.oowwwwwwwwoo...', '.oooooooooooo...', '....pppppppppp..', '...pppppppppppp.', '...ppwwwwwwwwpp.', '...pppppppppppp.', '.wwwwwwwwwwwwwww', '.w.............w', '.w.............w'],
-  ai: ['.......oo.......', '.......oo.......', '.......ww.......', '..wwwwwwwwwwww..', '..wbbbbbbbbbbw..', '..wbbbbbbbbbbw..', 'oowbkykbbkykbwoo', 'oowbkykbbkykbwoo', 'oowbkkkbbkkkbwoo', 'oowbbbbbbbbbbwoo', '..wbbkkkkkkbbw..', '..wbbbbbbbbbbw..', '..wwwwwwwwwwww..', '.....wwwwww.....', '.....wwwwww.....', '................'],
 };
 function draw(c, id) {
   const g = c.getContext('2d');
@@ -90,18 +86,13 @@ async function downloadAll(c, items, btn) {
   busy = false;
 }
 
-/* 15권 시리즈는 분류마다 서가 한 칸으로 보여 준다: 주소 #series/campus 처럼 */
-const SUBS = { campus: '대학·분기점', grad: '대학원·박사', career: '취업·자격·재테크', ai: 'AI·생산성' };
-const tile = (href, art, name, items) => el('a', { class: 'shelf', href },
-  icon(art), el('b', {}, name), el('small', {}, `${items.length}권 / ${mb(sum(items, 'b'))}`));
-
 function home() {
   const all = LIB.flatMap(c => c.items);
   main.replaceChildren(
     el('h1', {}, '어느 서가로 갈까요?'),
-    el('p', { class: 'lead' }, `PDF ${all.length}권. 로그인 없이 바로 열람·다운로드할 수 있습니다.`),
-    el('div', { class: 'shelves' }, ...LIB.flatMap(c => c.id !== 'series' ? [tile(`#${c.id}`, c.id, c.name, c.items)]
-      : Object.entries(SUBS).map(([k, v]) => tile(`#series/${k}`, k, v, c.items.filter(x => x.s === v))))));
+    el('p', { class: 'lead' }, `서가 ${LIB.length}곳, PDF ${all.length}권. 로그인 없이 바로 열람·다운로드할 수 있습니다.`),
+    el('div', { class: 'shelves' }, ...LIB.map(c => el('a', { class: 'shelf', href: `#${c.id}` },
+      icon(c.id), el('b', {}, c.name), el('small', {}, `${c.items.length}권 / ${mb(sum(c.items, 'b'))}`)))));
 }
 
 function shelf(c, sub = '') {
@@ -116,7 +107,7 @@ function shelf(c, sub = '') {
     on: e => { e.preventDefault(); document.getElementById(`i${it.n}`).scrollIntoView({ block: 'center', behavior: 'smooth' }); },
   }));
   main.replaceChildren(
-    el('div', { class: 'bar' }, el('h1', {}, icon(Object.keys(SUBS).find(k => SUBS[k] === sub) || c.id), sub && c.id === 'series' ? sub : c.name), el('a', { class: 'btn', href: '#' }, '처음으로'), all),
+    el('div', { class: 'bar' }, el('h1', {}, icon(c.id), c.name), el('a', { class: 'btn', href: '#' }, '처음으로'), all),
     ...(subs.length > 1 ? [el('div', { class: 'chips' }, ...['', ...subs].map(s =>
       el('button', { 'aria-pressed': String(s === sub), on: () => shelf(c, s) }, s || '전체')))] : []),
     el('div', { class: 'books' }, ...spines),
@@ -131,9 +122,8 @@ function search(word) {
 
 function route() {
   q.value = '';
-  const [id, sub] = location.hash.slice(1).split('/');
-  const c = LIB.find(x => x.id === id);
-  if (c) shelf(c, SUBS[sub]); else home();
+  const c = LIB.find(x => x.id === location.hash.slice(1));
+  if (c) shelf(c); else home();
   scrollTo(0, 0);
 }
 q.oninput = () => { if (q.value.trim()) search(q.value); else route(); };
